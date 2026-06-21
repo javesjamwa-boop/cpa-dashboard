@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@theme {
+  --color-lk-bg: #F8FAFC;
+  --color-lk-surface: #FFFFFF;
+  --color-lk-border: #E2E8F0;
+  --color-lk-border-2: #CBD5E1;
+  --color-lk-text: #0F172A;
+  --color-lk-text-2: #475569;
+  --color-lk-text-3: #64748B;
+  --color-lk-text-4: #94A3B8;
+  --color-lk-green: #108A00;
+  --color-lk-green-2: #0d7300;
+  --color-lk-green-bg: #F0FDF4;
+  --color-lk-amber: #D97706;
+  --color-lk-red: #E11D48;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+@layer base {
+  * { border-color: var(--color-lk-border); box-sizing: border-box; }
+  body { background: var(--color-lk-bg); color: var(--color-lk-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; margin: 0; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-lk-border); border-radius: 8px; }
+}
+@keyframes lk-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.lk-page { animation: lk-fade 0.22s cubic-bezier(0.22,1,0.36,1) both; }
+@keyframes lk-pulse { 0%,100% { opacity:1; } 50% { opacity:.45; } }
+.lk-pulse { animation: lk-pulse 1.8s ease-in-out infinite; }
